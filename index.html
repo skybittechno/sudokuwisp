@@ -1,1 +1,130 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudokuwisp: Classic Sudoku by SkyBit Technology</title>
+<meta name="description" content="Sudokuwisp is a calm Sudoku game for Android with hints that teach, large print, and no ads in the middle of a puzzle. By SkyBit Technology.">
+<style>
+  :root {
+    --navy: #0F1B3D;
+    --navy-2: #1B2C63;
+    --violet: #3A2E6E;
+    --text: #E8ECFF;
+    --muted: #AEB8E0;
+    --gold: #FFE066;
+    --gold-2: #FFB84C;
+    --card: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 55%, var(--violet) 100%) fixed;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 72%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 45% 32%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 78% 58%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 26%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 8% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 55% 90%, #fff 50%, transparent 51%);
+    opacity: 0.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 22px 32px; position: relative; }
+  header { text-align: center; padding: 24px 0 8px; }
+  .logo { display: inline-grid; grid-template-columns: repeat(3, 34px); gap: 6px; margin-bottom: 22px; }
+  .logo span { width: 34px; height: 34px; border-radius: 8px; line-height: 34px; font-size: 21px; font-weight: 800; background: linear-gradient(180deg, #6F89E6, #4A63BD); }
+  .logo .wisp { background: none; font-size: 30px; text-shadow: 0 0 14px var(--gold-2), 0 0 26px var(--gold-2); }
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 9vw, 72px);
+    letter-spacing: 0.06em;
+    font-weight: 900;
+    background: linear-gradient(180deg, #FFF3B0 0%, var(--gold) 45%, var(--gold-2) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tagline { font-size: 20px; color: var(--muted); margin: 10px 0 28px; }
+  .badge {
+    display: inline-block; padding: 14px 28px; border-radius: 14px;
+    background: linear-gradient(180deg, var(--gold), var(--gold-2));
+    color: #2A1E00; font-weight: 800; text-decoration: none; font-size: 17px;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.25);
+  }
+  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 48px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .card h2 { margin: 0 0 6px; font-size: 19px; color: var(--gold); }
+  .card p { margin: 0; color: var(--text); font-size: 15.5px; }
+  section.about { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  section.about h2 { margin-top: 0; font-size: 22px; }
+  section.about ul { padding-left: 20px; margin: 10px 0 0; }
+  a { color: var(--gold); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 0 10px; }
+  footer nav a { margin: 0 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <span>5</span><span></span><span>8</span>
+      <span></span><span class="wisp">✦</span><span></span>
+      <span>3</span><span></span><span>1</span>
+    </div>
+    <h1>SUDOKUWISP</h1>
+    <p class="tagline">Calm Sudoku under the stars</p>
+    <span class="badge">Coming soon to Google Play</span>
+    <p class="note">Free to play. Contains ads, but never in the middle of a puzzle.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Five levels</h2>
+      <p>10,000 puzzles from Easy to Expert. Every one has a single solution and can be solved by logic, without guessing.</p>
+    </div>
+    <div class="card">
+      <h2>Hints that teach</h2>
+      <p>A hint names the technique, marks the cells and explains the step, so you get better as you play.</p>
+    </div>
+    <div class="card">
+      <h2>Daily puzzle</h2>
+      <p>A new puzzle every day, easier on Monday and harder towards Sunday. Keep your streak going.</p>
+    </div>
+  </div>
+
+  <section class="about">
+    <h2>About Sudokuwisp</h2>
+    <p>Sudokuwisp is made by SkyBit Technology, a small independent studio. The game is designed to be calm and easy on the eyes, with a large-print setting, notes, undo, and sound and music you can switch off at any time.</p>
+    <ul>
+      <li>No account or sign-in needed</li>
+      <li>Your progress is saved on your device</li>
+      <li>Works offline</li>
+      <li>An ad never interrupts a puzzle. You can choose to watch one for an extra hint</li>
+    </ul>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:skybittechno@gmail.com">Contact</a>
+    </nav>
+    <p>Support: <a href="mailto:skybittechno@gmail.com">skybittechno@gmail.com</a></p>
+    <p>© 2026 SkyBit Technology. All rights reserved.</p>
+  </footer>
+
+</div>
+</body>
+</html>
